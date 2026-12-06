@@ -14,8 +14,7 @@ namespace UnityEditor.Rendering.PostProcessing
         [MenuItem("Assets/Create/Post-processing Profile", priority = 201)]
         static void CreatePostProcessProfile()
         {
-            //var icon = EditorGUIUtility.FindTexture("ScriptableObject Icon");
-            ProjectWindowUtil.StartNameEditingIfProjectWindowExists(0, ScriptableObject.CreateInstance<DoCreatePostProcessProfile>(), "New Post-processing Profile.asset", null, null);
+            ProjectWindowUtil.StartNameEditingIfProjectWindowExists(default(EntityId), ScriptableObject.CreateInstance<DoCreatePostProcessProfile>(), "New Post-processing Profile.asset", null, null);
         }
 
         /// <summary>
@@ -71,9 +70,9 @@ namespace UnityEditor.Rendering.PostProcessing
         }
     }
 
-    class DoCreatePostProcessProfile : EndNameEditAction
+    class DoCreatePostProcessProfile : AssetCreationEndAction
     {
-        public override void Action(int instanceId, string pathName, string resourceFile)
+        public override void Action(EntityId entityId, string pathName, string resourceFile)
         {
             var profile = ProfileFactory.CreatePostProcessProfileAtPath(pathName);
             ProjectWindowUtil.ShowCreatedAsset(profile);
